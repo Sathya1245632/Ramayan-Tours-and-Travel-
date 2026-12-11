@@ -48,9 +48,9 @@ export default function ChatBot() {
         };
 
         setMessages((prev) => [...prev, userMsg]);
-        const currentHistory = messages.map(m => ({ 
-            role: m.sender === 'user' ? 'user' : 'model' as 'user' | 'model', 
-            parts: m.text 
+        const currentHistory = messages.map(m => ({
+            role: m.sender === 'user' ? 'user' : 'model' as 'user' | 'model',
+            parts: m.text
         }));
 
         setInput('');

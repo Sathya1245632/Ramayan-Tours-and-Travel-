@@ -42,6 +42,9 @@ export default function NotFound() {
                     Need urgent assistance? Call us at{' '}
                     <a href="tel:+916385855695" className="text-orange-400 hover:underline">
                         +91 63858 55695
+                    </a>{' '}or{' '}
+                    <a href="tel:+916374811010" className="text-orange-400 hover:underline">
+                        +91 63748 11010
                     </a>
                 </div>
             </div>

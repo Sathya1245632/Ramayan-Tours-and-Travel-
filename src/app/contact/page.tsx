@@ -56,7 +56,7 @@ export default function ContactPage() {
                             <h2 className="text-white font-bold text-lg mb-6">Reach Us</h2>
                             <div className="space-y-5">
                                 {[
-                                    { icon: Phone, title: 'Phone', lines: ['+91 63858 55695'], color: 'text-green-400' },
+                                    { icon: Phone, title: 'Phone', lines: ['+91 63858 55695', '+91 63748 11010'], color: 'text-green-400' },
                                     { icon: Mail, title: 'Email', lines: ['Ramayantoursandtravels@gmail.com'], color: 'text-blue-400' },
                                     { icon: MapPin, title: 'Address', lines: ['Middle Street, Near Main Temple', 'West Gate, Rameshwaram – 623526'], color: 'text-orange-400' },
                                     { icon: Clock, title: 'Working Hours', lines: ['Mon – Sun: 24/7 Support', 'Open All Days'], color: 'text-yellow-400' },
@@ -72,7 +72,7 @@ export default function ContactPage() {
                                             ))}
                                         </div>
                                     </div>
-                                ))} 
+                                ))}
                             </div>
                         </div>
 

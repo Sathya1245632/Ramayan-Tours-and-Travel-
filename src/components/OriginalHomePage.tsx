@@ -3,11 +3,39 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Search, Star, ArrowRight, MapPin, Clock, Sparkles, Phone, ShieldCheck } from 'lucide-react';
+import { Search, Star, ArrowRight, MapPin, Clock, Sparkles, Phone, ShieldCheck, HelpCircle, ChevronDown, MessageCircle } from 'lucide-react';
 import { destinations, reviews, stats } from '@/lib/data';
+
+const faqs = [
+    {
+        question: 'What services does Ramayan Tours & Travels provide?',
+        answer: 'We provide tour packages, travel services, pilgrimage tours, taxi services, and customized travel packages.',
+    },
+    {
+        question: 'Do you offer affordable and budget-friendly tour packages?',
+        answer: 'Yes, we offer affordable and budget-friendly tour packages for families, groups, and individual travelers.',
+    },
+    {
+        question: 'Do you provide local and outstation taxi services?',
+        answer: 'Yes, we provide local taxi and outstation taxi services at affordable prices.',
+    },
+    {
+        question: 'Can I book a multi-destination tour?',
+        answer: 'Yes, we offer multi-destination tour packages covering different tourist and pilgrimage destinations.',
+    },
+    {
+        question: 'Do you offer customized travel packages?',
+        answer: 'Yes, our customized and budget-friendly travel packages can be planned according to your destination, budget, and travel requirements.',
+    },
+];
 
 export default function OriginalHomePage() {
     const [searchQuery, setSearchQuery] = useState('');
+    const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+    const toggleFaq = (index: number) => {
+        setOpenFaq(openFaq === index ? null : index);
+    };
 
     const handleSearch = () => {
         if (searchQuery.trim()) {
@@ -150,12 +178,13 @@ export default function OriginalHomePage() {
                             <Link
                                 key={dest.id}
                                 href={`/destinations/${dest.id}`}
-                                className="group relative overflow-hidden rounded-2xl aspect-[4/3] card-hover cursor-pointer"
+                                className="group relative block w-full h-72 sm:h-80 overflow-hidden rounded-2xl card-hover cursor-pointer"
                             >
                                 <Image
                                     src={dest.image}
                                     alt={dest.name}
                                     fill
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-gray-950/90 via-gray-950/30 to-transparent" />
@@ -356,6 +385,118 @@ export default function OriginalHomePage() {
                 </div>
             </section>
 
+            {/* ─── FAQ SECTION ─────────────────────────────── */}
+            <section className="py-20 md:py-28 px-4 bg-gradient-to-b from-gray-950 via-gray-900/60 to-gray-950 border-t border-white/5">
+                <div className="max-w-4xl mx-auto">
+                    <div className="text-center mb-12 md:mb-16">
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs sm:text-sm font-bold tracking-wide uppercase mb-4">
+                            <HelpCircle className="w-4 h-4 text-orange-400" />
+                            <span>Frequently Asked Questions</span>
+                        </div>
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 font-poppins">
+                            Got Questions? <span className="gradient-text">We Have Answers</span>
+                        </h2>
+                        <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
+                            Everything you need to know about our pilgrimage tour packages, local & outstation taxi services, and custom travel bookings.
+                        </p>
+                    </div>
+
+                    {/* FAQ Items */}
+                    <div className="space-y-4">
+                        {faqs.map((faq, index) => {
+                            const isOpen = openFaq === index;
+                            return (
+                                <div
+                                    key={index}
+                                    className={`rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen
+                                            ? 'bg-gray-900 border-orange-500/40 shadow-xl shadow-orange-500/5'
+                                            : 'bg-gray-900/60 border-white/5 hover:border-orange-500/20 hover:bg-gray-900/90'
+                                        }`}
+                                >
+                                    <button
+                                        onClick={() => toggleFaq(index)}
+                                        aria-expanded={isOpen}
+                                        className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                                    >
+                                        <div className="flex items-center gap-4">
+                                            <div
+                                                className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold font-poppins shrink-0 transition-colors ${isOpen
+                                                        ? 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white shadow-md'
+                                                        : 'bg-white/5 text-orange-400 border border-white/10'
+                                                    }`}
+                                            >
+                                                0{index + 1}
+                                            </div>
+                                            <h3 className="text-base sm:text-lg font-bold text-white font-poppins">
+                                                {faq.question}
+                                            </h3>
+                                        </div>
+                                        <div
+                                            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 bg-orange-500/20 text-orange-400' : 'bg-white/5 text-gray-400'
+                                                }`}
+                                        >
+                                            <ChevronDown className="w-4 h-4" />
+                                        </div>
+                                    </button>
+                                    {isOpen && (
+                                        <div className="px-6 pb-6 pt-1 text-gray-300 text-sm sm:text-base leading-relaxed pl-16 border-t border-white/5">
+                                            <p className="bg-orange-500/5 border-l-2 border-orange-500 pl-4 py-2 rounded-r-lg">
+                                                {faq.answer}
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+
+                    {/* Quick Inquiry / Support Banner */}
+                    <div className="mt-10 p-6 md:p-8 rounded-2xl bg-gradient-to-r from-orange-500/10 via-yellow-500/5 to-orange-500/10 border border-orange-500/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h4 className="font-bold text-white text-base sm:text-lg mb-1">Have a specific itinerary or custom requirement?</h4>
+                            <p className="text-xs sm:text-sm text-gray-400">Our travel experts are available 24/7 to plan your personalized trip.</p>
+                        </div>
+                        <div className="flex flex-wrap gap-3 shrink-0">
+                            <a
+                                href="https://wa.me/916385855695?text=Hi%20Ramayan%20Tours,%20I%20would%20like%20to%20know%20more%20about%20your%20travel%20packages%20and%20taxi%20services."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-4 py-2.5 bg-green-500/20 hover:bg-green-500/30 text-green-400 border border-green-500/30 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5"
+                            >
+                                <MessageCircle className="w-4 h-4" />
+                                WhatsApp Us
+                            </a>
+                            <a
+                                href="tel:+916385855695"
+                                className="px-4 py-2.5 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-md shadow-orange-500/20 flex items-center gap-1.5"
+                            >
+                                <Phone className="w-4 h-4" />
+                                Call +91 63858 55695
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {/* FAQ Schema for Google Search Rich Results */}
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify({
+                            '@context': 'https://schema.org',
+                            '@type': 'FAQPage',
+                            mainEntity: faqs.map((faq) => ({
+                                '@type': 'Question',
+                                name: faq.question,
+                                acceptedAnswer: {
+                                    '@type': 'Answer',
+                                    text: faq.answer,
+                                },
+                            })),
+                        }),
+                    }}
+                />
+            </section>
+
             {/* ─── CTA SECTION ─────────────────────────────── */}
             <section className="py-16 md:py-24 px-4">
                 <div className="max-w-4xl mx-auto text-center">
@@ -396,6 +537,13 @@ export default function OriginalHomePage() {
                                 >
                                     <Phone className="w-5 h-5" />
                                     Call Us Now: +91 63858 55695
+                                </a>
+                                <a
+                                    href="tel:+916374811010"
+                                    className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-white/20 text-white rounded-full font-semibold text-lg hover:border-orange-500/50 hover:bg-orange-500/10 transition-all"
+                                >
+                                    <Phone className="w-5 h-5" />
+                                    Alt: +91 63748 11010
                                 </a>
                             </div>
                         </div>

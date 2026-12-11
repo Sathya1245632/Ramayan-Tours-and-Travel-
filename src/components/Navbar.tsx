@@ -8,7 +8,6 @@ import { Menu, X, Phone, Sparkles, ArrowRight, Instagram } from 'lucide-react';
 
 const navLinks = [
     { href: '/', label: 'Home' },
-    { href: '/ramayana-trail', label: 'Ramayana Trail' },
     { href: '/tours/rameshwaram', label: 'Rameshwaram Special' },
     { href: '/destinations', label: 'Destinations' },
     { href: '/packages', label: 'Packages' },
@@ -60,13 +59,12 @@ export default function Navbar() {
     return (
         <nav
             style={isOpen ? { backgroundColor: '#030712' } : undefined}
-            className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
-                isOpen
+            className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${isOpen
                     ? 'bg-gray-950 border-b border-orange-500/20 shadow-2xl'
                     : (!isHome || scrolled)
-                    ? 'bg-gray-950/95 backdrop-blur-md shadow-xl shadow-black/50 border-b border-orange-500/20'
-                    : 'bg-transparent'
-            }`}
+                        ? 'bg-gray-950/95 backdrop-blur-md shadow-xl shadow-black/50 border-b border-orange-500/20'
+                        : 'bg-transparent'
+                }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-20">
@@ -155,11 +153,10 @@ export default function Navbar() {
                                     key={link.href}
                                     href={link.href}
                                     onClick={() => setIsOpen(false)}
-                                    className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-semibold transition-all ${
-                                        isActive
+                                    className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-semibold transition-all ${isActive
                                             ? 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white shadow-lg shadow-orange-500/25'
                                             : 'text-gray-200 hover:text-white bg-gray-900 active:bg-gray-800 border border-white/10'
-                                    }`}
+                                        }`}
                                 >
                                     <span>{link.label}</span>
                                     <ArrowRight className={`w-4 h-4 ${isActive ? 'text-white' : 'text-gray-400'}`} />

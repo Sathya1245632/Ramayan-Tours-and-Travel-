@@ -9,6 +9,7 @@ import { packages, taxiPackages } from '@/lib/data';
 import toast from 'react-hot-toast';
 import { createBooking } from '@/app/actions/booking';
 import CertificateModal from '@/components/CertificateModal';
+import { trackPurchaseConversion } from '@/lib/gtag';
 
 const steps = ['Select Package', 'Traveler Details', 'Payment', 'Confirmation'];
 
@@ -89,6 +90,8 @@ function BookingContent() {
             totalAmount
         });
 
+        trackPurchaseConversion(refId, totalAmount);
+
         setCurrentStep(4);
         toast.success('🎉 Booking details sent to WhatsApp (+91 63858 55695)!');
     };
@@ -119,6 +122,8 @@ function BookingContent() {
                 `*Payment Method:* ${paymentMethod.toUpperCase()}`;
 
             window.open(`https://wa.me/916385855695?text=${message}`, '_blank');
+
+            trackPurchaseConversion(refId, totalAmount);
 
             setCurrentStep(4);
             toast.success('🎉 Booking Confirmed!');

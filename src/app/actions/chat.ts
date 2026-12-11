@@ -12,6 +12,7 @@ Key Business Information:
 - Agency Name: Ramayan Tours and Travels
 - Location: Rameshwaram, Tamil Nadu (Head Office near Agni Theertham Road)
 - Phone/WhatsApp: +91 63858 55695
+- Alternate Phone: +91 63748 11010
 - Specialization: Pilgrimage tours (Rameshwaram, Tirupati, Madurai, Kanyakumari), AI-powered trip planning, taxi services.
 
 Tour Packages:
@@ -26,7 +27,7 @@ Taxi Rates (include Driver Batta & Fuel):
 
 Guidelines:
 - Always be respectful and use words like "Namaste" and "Blessings".
-- If someone asks for "admin number" or "contact", give them: +91 63858 55695.
+- If someone asks for "admin number" or "contact", give them: +91 63858 55695 or +91 63748 11010.
 - Encourage users to book via WhatsApp or the website's booking page.
 - Keep responses concise but helpful.
 - If the user is confused, offer to generate a custom itinerary using the "AI Planner" on the website.
@@ -37,9 +38,9 @@ export async function chat(message: string, history: { role: 'user' | 'model'; p
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
-        return { 
-            success: true, 
-            text: "Namaste! 🙏 Welcome to Ramayan Tours & Travels. How may I assist you with your pilgrimage or taxi tour bookings today? You can also reach our 24/7 helpline at +91 63858 55695." 
+        return {
+            success: true,
+            text: "Namaste! 🙏 Welcome to Ramayan Tours & Travels. How may I assist you with your pilgrimage or taxi tour bookings today? You can also reach our 24/7 helpline at +91 63858 55695."
         };
     }
 
@@ -68,9 +69,9 @@ export async function chat(message: string, history: { role: 'user' | 'model'; p
         }
     }
 
-    return { 
-        success: true, 
-        text: "Namaste! 🙏 Welcome to Ramayan Tours & Travels. For customized pilgrimage packages, taxi fares, and instant hotel bookings, please connect directly with our travel desk on WhatsApp or call +91 63858 55695." 
+    return {
+        success: true,
+        text: "Namaste! 🙏 Welcome to Ramayan Tours & Travels. For customized pilgrimage packages, taxi fares, and instant hotel bookings, please connect directly with our travel desk on WhatsApp or call +91 63858 55695."
     };
 }
 
@@ -210,7 +211,7 @@ export async function listAIModels() {
         // We use a simple fetch to list models directly from the API
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
         const data = await response.json();
-        
+
         if (!response.ok) {
             return { success: false, error: data.error?.message || 'Failed to fetch models' };
         }

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import MainLayoutWrapper from '@/components/MainLayoutWrapper';
 import { Toaster } from 'react-hot-toast';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
+import { GA_MEASUREMENT_ID, GOOGLE_ADS_ID } from '@/lib/gtag';
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://ramayantoursandtravels.com'),
@@ -79,7 +81,7 @@ export default function RootLayout({
                         "name": "Ramayan Tours and Travels",
                         "description": "Top-rated travel agency in Rameshwaram specializing in AI-powered pilgrimage tours and local transport.",
                         "url": "https://ramayantoursandtravels.com",
-                        "telephone": "+91 63858 55695",
+                        "telephone": ["+91 63858 55695", "+91 63748 11010"],
                         "priceRange": "$$",
                         "areaServed": "Rameshwaram, Tamil Nadu, India",
                         "address": {
@@ -94,6 +96,20 @@ export default function RootLayout({
                 }} />
             </head>
             <body className="bg-gray-950 text-white font-sans">
+                {/* Google tag (gtag.js) - Google Analytics & Google Ads */}
+                <Script
+                    src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+                    strategy="afterInteractive"
+                />
+                <Script id="google-gtag-init" strategy="afterInteractive">
+                    {`
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag(){dataLayer.push(arguments);}
+                        gtag('js', new Date());
+                        gtag('config', '${GA_MEASUREMENT_ID}');
+                        gtag('config', '${GOOGLE_ADS_ID}');
+                    `}
+                </Script>
                 <Toaster
                     position="top-right"
                     toastOptions={{

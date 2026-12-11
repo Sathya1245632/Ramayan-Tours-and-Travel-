@@ -55,7 +55,7 @@ export default function PrivacyPage() {
 
                     <div className="pt-8 border-t border-white/10 mt-12 text-center">
                         <p className="text-sm text-gray-500">
-                            By using our website, you agree to the terms of this Privacy Policy. 
+                            By using our website, you agree to the terms of this Privacy Policy.
                             If you have questions, please reach out via our <a href="/contact" className="text-orange-400 hover:underline">Contact Page</a>.
                         </p>
                     </div>

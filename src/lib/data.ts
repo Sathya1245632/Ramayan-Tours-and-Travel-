@@ -830,6 +830,89 @@ export const reviews = [
 
 export const blogPosts = [
     {
+        id: 15,
+        title: 'Velankanni – A Spiritual Pilgrimage Destination in Tamil Nadu',
+        excerpt: 'Discover the serene coastal sanctuary of the Basilica of Our Lady of Good Health. A complete travel guide with sacred shrines, easy itinerary planning, best seasons, and taxi booking tips.',
+        image: '/images/velankanni.png',
+        category: 'Travel Guide',
+        author: 'Sathya Narayanan',
+        date: 'March 28, 2025',
+        readTime: '6 min read',
+        slug: 'velankanni-spiritual-pilgrimage-travel-guide',
+        content: [
+            {
+                type: 'paragraph',
+                text: 'Velankanni is one of South India’s most revered coastal sanctuaries, celebrated for the world-famous Basilica of Our Lady of Good Health. Located on the Coromandel shoreline of Nagapattinam district, this peaceful town welcomes millions of pilgrims, families, and travelers of all faiths throughout the year.'
+            },
+            {
+                type: 'paragraph',
+                text: 'A spiritual retreat here offers devotees a meaningful opportunity to offer prayers at the sacred shrine, experience calm moments by the sea breeze, and explore the rich cultural tapestry of the eastern coast. Whether you are arranging a family vacation, a dedicated pilgrimage, or an extended Tamil Nadu heritage circuit, the town ensures a refreshing and soulful travel experience.'
+            },
+            {
+                type: 'placesGrid',
+                title: 'Key Places to Explore in and Around the Shrine',
+                places: [
+                    {
+                        name: 'The Basilica of Our Lady of Good Health',
+                        type: 'Main Spiritual Center',
+                        icon: '⛪',
+                        badge: 'Must Visit',
+                        desc: 'The architectural centerpiece of the town, renowned for its towering white Gothic spires, multi-lingual daily holy masses, and the miraculous healing history of the Mother Mary shrine.'
+                    },
+                    {
+                        name: 'Tranquil Shoreline & Beach Walk',
+                        type: 'Coastal Attraction',
+                        icon: '🌊',
+                        badge: 'Scenic',
+                        desc: 'Located just a few minutes’ walk from the main sanctuary, the beach provides an ideal spot for peaceful morning walks, fresh sea breeze, and sunrise contemplation.'
+                    },
+                    {
+                        name: 'Historical Church Museum',
+                        type: 'Heritage & Faith Exhibits',
+                        icon: '🏛️',
+                        badge: 'Historic',
+                        desc: 'Houses centuries-old ex-voto offerings, intricate golden artifacts, letters of gratitude, and documented testimonies of historical maritime rescues and divine healings.'
+                    },
+                    {
+                        name: 'Historic Port of Nagapattinam',
+                        type: '12 km away • Cultural Circuit',
+                        icon: '🧭',
+                        badge: 'Nearby Gem',
+                        desc: 'Combine your coastal itinerary with nearby Nagapattinam’s rich maritime heritage, the ancient Soundararaja Perumal temple, and the spiritual aura of Nagore Dargah.'
+                    }
+                ]
+            },
+            {
+                type: 'heading',
+                title: 'Easy Travel Planning: Recommended 2-Day Itinerary',
+                paragraphs: [
+                    'Day 1 (Arrival & Devotion): Arrive by morning via Trichy or Tanjore, check in to your hotel near the shrine. Attend the afternoon prayer service at the Basilica, spend time at the adoration center, and enjoy a quiet evening walk along the beach.',
+                    'Day 2 (Museum & Regional Heritage): Visit the Church Museum in the morning to explore historic artifacts. Afterwards, take a short cab drive to Nagapattinam and the Nagore spiritual corridor before your return journey.'
+                ]
+            },
+            {
+                type: 'callout',
+                title: '🗓️ Best Time to Plan Your Visit',
+                text: 'The cooler months between October and March offer pleasant temperatures and soothing sea breezes, ideal for family travel. If you plan to attend the prestigious Annual Feast of Our Lady of Good Health (August 29 to September 8), early cab and accommodation reservations are strongly recommended due to high festival rush.'
+            },
+            {
+                type: 'heading',
+                title: 'How to Reach Comfortably',
+                paragraphs: [
+                    'By Road & Private Cab: The town is well connected via national highways to Chennai (310 km), Trichy (150 km), Madurai (240 km), Thanjavur (95 km), and Rameshwaram (260 km). Booking a verified private cab ensures comfortable door-to-door transit for senior citizens and families.',
+                    'By Rail & Air: Velankanni Railway Station connects to major South Indian junctions. The nearest operational domestic airport is Tiruchirappalli International Airport (TRZ), situated approximately 150 km away.'
+                ]
+            },
+            {
+                type: 'cta',
+                title: 'Plan Your Coastal Pilgrimage with Ramayan Tours & Travels',
+                text: 'Experience stress-free travel with our sanitized AC cabs, experienced local chauffeurs, transparent pricing, and customizable South India pilgrimage itineraries tailored to your schedule.',
+                buttonText: 'View Velankanni Destination Guide →',
+                buttonLink: '/destinations/velankanni'
+            }
+        ]
+    },
+    {
         id: 13,
         title: 'Dhanushkodi & Ram Setu: The Spiritual Secrets of the Land’s End',
         excerpt: 'Explore the mystical ruins of Dhanushkodi, witness the sacred confluence of the Bay of Bengal and Indian Ocean at Arichal Munai, and stand at the divine origin of Rama Setu...',

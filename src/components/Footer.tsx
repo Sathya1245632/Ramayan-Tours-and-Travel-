@@ -67,7 +67,6 @@ export default function Footer() {
                         <ul className="space-y-3">
                             {[
                                 { href: '/', label: 'Home' },
-                                { href: '/ramayana-trail', label: 'Ramayana Trail' },
                                 { href: '/destinations', label: 'Destinations' },
                                 { href: '/packages', label: 'Tour Packages' },
                                 { href: '/ai-planner', label: 'AI Trip Planner' },
@@ -123,7 +122,8 @@ export default function Footer() {
                             <li className="flex items-start gap-3">
                                 <Phone className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
                                 <div>
-                                    <div className="text-white text-sm">+91 63858 55695</div>
+                                    <a href="tel:+916385855695" className="block text-white text-sm hover:text-orange-400 transition-colors">+91 63858 55695</a>
+                                    <a href="tel:+916374811010" className="block text-white text-sm hover:text-orange-400 transition-colors">+91 63748 11010</a>
                                     <div className="text-gray-400 text-xs">Mon–Sun, 24/7 Support</div>
                                 </div>
                             </li>

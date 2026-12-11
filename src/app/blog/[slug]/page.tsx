@@ -7,6 +7,12 @@ interface Props {
     params: { slug: string };
 }
 
+export async function generateStaticParams() {
+    return blogPosts.map((post) => ({
+        slug: post.slug,
+    }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const rawSlug = params?.slug || '';
     const slug = decodeURIComponent(rawSlug).replace(/\s+/g, '-');
@@ -23,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = post.excerpt;
     const keywords = [
         post.title.toLowerCase(),
-        `${post.category.toLowerCase()} rameshwaram`,
+        `${(post.category || '').toLowerCase()} rameshwaram`,
         'rameshwaram travel guide',
         'south india pilgrimage guide',
         'rameshwaram tourism blog',
