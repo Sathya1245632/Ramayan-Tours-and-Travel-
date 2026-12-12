@@ -156,7 +156,7 @@ export default function OriginalHomePage() {
             {/* ─── STATS SECTION ─────────────────────────────── */}
             <section className="py-16 bg-gradient-to-r from-orange-500/10 via-yellow-500/5 to-orange-500/10 border-y border-orange-500/20">
                 <div className="max-w-6xl mx-auto px-4">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className="grid grid-cols-2 max-w-2xl mx-auto gap-8">
                         {stats.map(({ label, value, suffix }) => (
                             <div key={label} className="text-center">
                                 <div className="text-4xl font-black gradient-text mb-1">

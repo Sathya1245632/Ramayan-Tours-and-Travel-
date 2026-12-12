@@ -402,7 +402,7 @@ function BookingContent() {
 
                             <div className="mt-4 flex items-center gap-2 text-green-400 text-xs">
                                 <Shield className="w-3.5 h-3.5" />
-                                Full refund if cancelled more than 48 hours before
+                                Full refund if you cancel before the tour
                             </div>
 
                             <button
