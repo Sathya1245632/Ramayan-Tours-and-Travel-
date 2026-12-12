@@ -4,14 +4,14 @@ import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle, CreditCard, ArrowRight, Shield, Star, Phone, ShieldCheck, FileText } from 'lucide-react';
+import { CheckCircle, ArrowRight, Shield, Star, Phone, ShieldCheck, FileText } from 'lucide-react';
 import { packages, taxiPackages } from '@/lib/data';
 import toast from 'react-hot-toast';
 import { createBooking } from '@/app/actions/booking';
 import CertificateModal from '@/components/CertificateModal';
 import { trackPurchaseConversion } from '@/lib/gtag';
 
-const steps = ['Select Package', 'Traveler Details', 'Payment', 'Confirmation'];
+const steps = ['Select Package', 'Traveler Details', 'Send Request', 'Done'];
 
 function BookingContent() {
     const searchParams = useSearchParams();
@@ -35,7 +35,6 @@ function BookingContent() {
     };
 
     const pkgPrice = parsePrice(pkg.price);
-    const originalPrice = (pkg as any).originalPrice ? parsePrice((pkg as any).originalPrice) : pkgPrice * 1.2;
 
     const [currentStep, setCurrentStep] = useState(1);
     const [travelers, setTravelers] = useState(2);
@@ -47,13 +46,12 @@ function BookingContent() {
         travelDate: '',
         specialRequests: '',
     });
-    const [paymentMethod, setPaymentMethod] = useState('upi');
-    const [paymentDetails, setPaymentDetails] = useState({ upiId: '', cardNumber: '', cardName: '', expiry: '', cvv: '' });
-    const [isProcessing, setIsProcessing] = useState(false);
     const [bookingRefId, setBookingRefId] = useState('');
     const [isCertOpen, setIsCertOpen] = useState(false);
 
     const totalAmount = pkgPrice * travelers;
+
+    const money = (n: number) => (pkgPrice ? `₹${n.toLocaleString()}` : 'To be quoted');
 
     const handleSubmitDetails = (e: React.FormEvent) => {
         e.preventDefault();
@@ -78,7 +76,7 @@ function BookingContent() {
             `*Phone:* ${formData.phone}%0A` +
             `*Email:* ${formData.email}%0A` +
             `*Pickup / Notes:* ${formData.specialRequests || 'Standard package'}%0A%0A` +
-            `*Total Estimated Amount:* ₹${totalAmount.toLocaleString()}%0A%0A` +
+            `*Total Estimated Amount:* ${money(totalAmount)}%0A%0A` +
             `_Sent via Ramayan Tours and Travels Website_`;
 
         window.open(`https://wa.me/916385855695?text=${message}`, '_blank');
@@ -93,46 +91,9 @@ function BookingContent() {
         trackPurchaseConversion(refId, totalAmount);
 
         setCurrentStep(4);
-        toast.success('🎉 Booking details sent to WhatsApp (+91 63858 55695)!');
+        toast.success('Press send in WhatsApp to complete your request.');
     };
 
-    const handlePayment = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsProcessing(true);
-
-        try {
-            const refId = 'RTT' + Date.now().toString().slice(-8);
-            setBookingRefId(refId);
-
-            await createBooking({
-                pkgId: (pkg as any).id,
-                travelers,
-                formData,
-                totalAmount
-            });
-
-            // Also send WhatsApp confirmation
-            const message = `🚩 *NEW ONLINE BOOKING* 🚩%0A%0A` +
-                `*Booking Ref:* %23${refId}%0A` +
-                `*Package:* ${pkg.name}%0A` +
-                `*Travelers:* ${travelers} Persons%0A` +
-                `*Travel Date:* ${formData.travelDate}%0A` +
-                `*Customer:* ${formData.name} (${formData.phone})%0A` +
-                `*Amount:* ₹${totalAmount.toLocaleString()}%0A` +
-                `*Payment Method:* ${paymentMethod.toUpperCase()}`;
-
-            window.open(`https://wa.me/916385855695?text=${message}`, '_blank');
-
-            trackPurchaseConversion(refId, totalAmount);
-
-            setCurrentStep(4);
-            toast.success('🎉 Booking Confirmed!');
-        } catch {
-            toast.error('An unexpected error occurred.');
-        } finally {
-            setIsProcessing(false);
-        }
-    };
 
     return (
         <div className="min-h-screen bg-gray-950 pt-24 pb-20">
@@ -305,7 +266,7 @@ function BookingContent() {
                                         type="submit"
                                         className="w-full py-4 bg-gradient-to-r from-orange-500 to-yellow-500 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-orange-500/30 transition-all flex items-center justify-center gap-2"
                                     >
-                                        Proceed to Payment <ArrowRight className="w-5 h-5" />
+                                        Review & Send <ArrowRight className="w-5 h-5" />
                                     </button>
                                 </form>
                             </div>
@@ -315,11 +276,11 @@ function BookingContent() {
                         {currentStep === 3 && (
                             <div className="bg-gray-900 rounded-2xl border border-white/5 p-6">
                                 <h2 className="text-white font-bold text-xl mb-3 flex items-center gap-2">
-                                    <CreditCard className="w-5 h-5 text-orange-400" />
-                                    Confirm Your Booking
+                                    <Phone className="w-5 h-5 text-orange-400" />
+                                    Send Your Booking Request
                                 </h2>
                                 <p className="text-gray-400 text-sm mb-6">
-                                    Send your booking instantly to our team on WhatsApp or choose online payment.
+                                    Send your booking request to our team on WhatsApp.
                                 </p>
 
                                 {/* WhatsApp Instant Confirm Highlight Card */}
@@ -329,7 +290,7 @@ function BookingContent() {
                                             💬
                                         </div>
                                         <div>
-                                            <h3 className="text-white font-bold text-base">Instant WhatsApp Confirmation (Recommended)</h3>
+                                            <h3 className="text-white font-bold text-base">Confirm on WhatsApp</h3>
                                             <p className="text-gray-400 text-xs">Direct chat with our Rameshwaram booking manager</p>
                                         </div>
                                     </div>
@@ -342,109 +303,9 @@ function BookingContent() {
                                     </button>
                                 </div>
 
-                                <div className="relative flex py-4 items-center mb-6">
-                                    <div className="flex-grow border-t border-white/10"></div>
-                                    <span className="flex-shrink mx-4 text-gray-500 text-xs uppercase tracking-wider font-semibold">Or Pay Online</span>
-                                    <div className="flex-grow border-t border-white/10"></div>
-                                </div>
-
-                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                                    {[
-                                        { id: 'upi', label: 'UPI / GPay', icon: '📱' },
-                                        { id: 'credit', label: 'Credit Card', icon: '💳' },
-                                        { id: 'debit', label: 'Debit Card', icon: '🏧' },
-                                        { id: 'netbanking', label: 'Net Banking', icon: '🏦' },
-                                    ].map((method) => (
-                                        <button
-                                            key={method.id}
-                                            onClick={() => setPaymentMethod(method.id)}
-                                            className={`p-3 rounded-xl text-center border transition-all ${paymentMethod === method.id
-                                                    ? 'border-orange-500 bg-orange-500/10 text-orange-400'
-                                                    : 'border-white/10 bg-gray-800 text-gray-400 hover:border-orange-500/40'
-                                                }`}
-                                        >
-                                            <div className="text-2xl mb-1">{method.icon}</div>
-                                            <div className="text-xs font-medium">{method.label}</div>
-                                        </button>
-                                    ))}
-                                </div>
-
-                                <form onSubmit={handlePayment} className="space-y-4">
-                                    {paymentMethod === 'upi' && (
-                                        <div>
-                                            <label className="block text-gray-400 text-sm mb-2">UPI ID</label>
-                                            <input
-                                                type="text"
-                                                placeholder="yourname@upi (e.g. 6385855695@okaxis)"
-                                                className="input-sacred"
-                                                value={paymentDetails.upiId}
-                                                onChange={(e) => setPaymentDetails((p) => ({ ...p, upiId: e.target.value }))}
-                                            />
-                                        </div>
-                                    )}
-                                    {(paymentMethod === 'credit' || paymentMethod === 'debit') && (
-                                        <>
-                                            <div>
-                                                <label className="block text-gray-400 text-sm mb-2">Card Number</label>
-                                                <input type="text" placeholder="1234 5678 9012 3456" className="input-sacred" maxLength={19} />
-                                            </div>
-                                            <div className="grid grid-cols-2 gap-4">
-                                                <div>
-                                                    <label className="block text-gray-400 text-sm mb-2">Expiry</label>
-                                                    <input type="text" placeholder="MM/YY" className="input-sacred" />
-                                                </div>
-                                                <div>
-                                                    <label className="block text-gray-400 text-sm mb-2">CVV</label>
-                                                    <input type="text" placeholder="***" className="input-sacred" maxLength={3} />
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <label className="block text-gray-400 text-sm mb-2">Card Holder Name</label>
-                                                <input type="text" placeholder="Name as on card" className="input-sacred" />
-                                            </div>
-                                        </>
-                                    )}
-                                    {paymentMethod === 'netbanking' && (
-                                        <div>
-                                            <label className="block text-gray-400 text-sm mb-2">Select Bank</label>
-                                            <select className="input-sacred">
-                                                <option>State Bank of India</option>
-                                                <option>HDFC Bank</option>
-                                                <option>ICICI Bank</option>
-                                                <option>Axis Bank</option>
-                                            </select>
-                                        </div>
-                                    )}
-
-                                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 text-xs sm:text-sm">
-                                        <div className="flex items-center gap-2.5">
-                                            <ShieldCheck className="w-5 h-5 text-green-400 shrink-0" />
-                                            <span><strong>Govt. MSME Registered:</strong> UDYAM-TN-19-0011517 • 100% Safe & Verified</span>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            onClick={() => setIsCertOpen(true)}
-                                            className="text-xs text-orange-400 hover:text-orange-300 underline font-semibold whitespace-nowrap cursor-pointer"
-                                        >
-                                            View Govt. Certificate 📜
-                                        </button>
-                                    </div>
-
-                                    <button
-                                        type="submit"
-                                        disabled={isProcessing}
-                                        className="w-full py-4 bg-gradient-to-r from-orange-500 to-yellow-500 text-white font-bold text-lg rounded-xl hover:shadow-xl hover:shadow-orange-500/40 disabled:opacity-50 transition-all flex items-center justify-center gap-3"
-                                    >
-                                        {isProcessing ? (
-                                            <>
-                                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                                                Confirming...
-                                            </>
-                                        ) : (
-                                            <>Pay ₹{totalAmount.toLocaleString()} Now</>
-                                        )}
-                                    </button>
-                                </form>
+                                <p className="text-gray-400 text-sm">
+                                    No payment is taken on this website. Our team will confirm availability and the final fare on WhatsApp.
+                                </p>
                             </div>
                         )}
 
@@ -454,9 +315,9 @@ function BookingContent() {
                                 <div className="w-20 h-20 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-6">
                                     <CheckCircle className="w-10 h-10 text-green-400" />
                                 </div>
-                                <h2 className="text-3xl font-black text-white mb-2">🎉 Booking Initiated!</h2>
+                                <h2 className="text-3xl font-black text-white mb-2">Booking request ready</h2>
                                 <p className="text-gray-400 mb-6">
-                                    Jai Shri Ram! Your trip for <span className="text-orange-400 font-semibold">{pkg.name}</span> has been created.
+                                    Jai Shri Ram! Your trip for <span className="text-orange-400 font-semibold">{pkg.name}</span> is waiting in WhatsApp. Press send there so our team receives it.
                                 </p>
 
                                 <div className="bg-gray-800 rounded-xl p-6 mb-6 text-left space-y-3">
@@ -474,7 +335,7 @@ function BookingContent() {
                                     </div>
                                     <div className="flex justify-between text-sm">
                                         <span className="text-gray-400">Total Amount</span>
-                                        <span className="text-green-400 font-bold">₹{totalAmount.toLocaleString()}</span>
+                                        <span className="text-green-400 font-bold">{money(totalAmount)}</span>
                                     </div>
                                 </div>
 
@@ -484,7 +345,7 @@ function BookingContent() {
 
                                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                                     <a
-                                        href={`https://wa.me/916385855695?text=Hi%20Ramayan%20Tours,%20I%20have%20booked%20${encodeURIComponent(pkg.name)}%20(Ref:%20%23${bookingRefId})`}
+                                        href={`https://wa.me/916385855695?text=Hi%20Ramayan%20Tours,%20I%20sent%20a%20booking%20request%20for%20${encodeURIComponent(pkg.name)}%20(Ref:%20%23${bookingRefId})`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-green-500/30 transition-all flex items-center gap-2 justify-center"
@@ -523,7 +384,7 @@ function BookingContent() {
                             <div className="space-y-2 text-sm border-t border-white/5 pt-4">
                                 <div className="flex justify-between text-gray-400">
                                     <span>Package price</span>
-                                    <span>₹{pkgPrice.toLocaleString()}</span>
+                                    <span>{money(pkgPrice)}</span>
                                 </div>
                                 <div className="flex justify-between text-gray-400">
                                     <span>Travelers</span>
@@ -531,21 +392,17 @@ function BookingContent() {
                                 </div>
                                 <div className="flex justify-between text-gray-400">
                                     <span>Taxes & fees</span>
-                                    <span>Included</span>
+                                    <span>{pkgPrice ? 'Included' : 'In quote'}</span>
                                 </div>
                                 <div className="flex justify-between text-white font-bold text-lg border-t border-white/10 pt-3 mt-3">
                                     <span>Total</span>
-                                    <span className="gradient-text">₹{totalAmount.toLocaleString()}</span>
+                                    <span className="gradient-text">{money(totalAmount)}</span>
                                 </div>
-                            </div>
-
-                            <div className="mt-4 p-3 bg-orange-500/5 border border-orange-500/20 rounded-xl text-xs text-gray-400">
-                                💰 You save ₹{((originalPrice - pkgPrice) * travelers).toLocaleString()} vs original price
                             </div>
 
                             <div className="mt-4 flex items-center gap-2 text-green-400 text-xs">
                                 <Shield className="w-3.5 h-3.5" />
-                                Free cancellation within 48 hours
+                                Full refund if cancelled more than 48 hours before
                             </div>
 
                             <button

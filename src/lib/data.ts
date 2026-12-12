@@ -660,173 +660,19 @@ export const packages = [
     }
 ];
 
-export const reviews = [
-    {
-        id: 1,
-        name: 'Priya Sharma',
-        location: 'Mumbai',
-        avatar: 'https://randomuser.me/api/portraits/women/44.jpg',
-        destination: 'Rameshwaram',
-        review: 'Absolutely divine experience! The AI trip planner created a perfect 3-day itinerary. The temple guide knew every ritual in detail. Ramanathaswamy Temple left me in tears. Will book again without a doubt!',
-        rating: 5,
-        date: 'February 2025',
-        package: 'Rameshwaram Spiritual Tour',
-    },
-    {
-        id: 3,
-        name: 'Ananya Nair',
-        location: 'Chennai',
-        avatar: 'https://randomuser.me/api/portraits/women/68.jpg',
-        destination: 'Madurai',
-        review: 'Meenakshi Temple in the evening light – breathtaking! The AI suggested Jigarthanda and I was completely hooked. Accommodation was spotless, guide was so knowledgeable. Honestly 10/10!',
-        rating: 5,
-        date: 'December 2024',
-        package: 'Madurai Temple Yatra',
-    },
-    {
-        id: 4,
-        name: 'Suresh Patel',
-        location: 'Ahmedabad',
-        avatar: 'https://randomuser.me/api/portraits/men/75.jpg',
-        destination: 'Tirupati',
-        review: 'Got VIP darshan tickets sorted by the team – no waiting in long lines! The whole Tirupati experience was spiritual and well-organized. Worth every single rupee spent!',
-        rating: 5,
-        date: 'November 2024',
-        package: 'Tirupati Balaji Darshan',
-    },
-    {
-        id: 5,
-        name: 'Meera Krishnan',
-        location: 'Hyderabad',
-        avatar: 'https://randomuser.me/api/portraits/women/22.jpg',
-        destination: 'South Circuit',
-        review: 'The 7-day South India Sacred Circuit was life-changing. From Tirupati to Kanyakumari – every destination, every moment was perfectly planned. The AI itinerary was absolutely spot on!',
-        rating: 5,
-        date: 'October 2024',
-        package: 'South India Sacred Circuit',
-    },
-    {
-        id: 6,
-        name: 'Arjun Menon',
-        location: 'Kochi',
-        avatar: 'https://randomuser.me/api/portraits/men/55.jpg',
-        destination: 'Kanyakumari',
-        review: 'Watching the sunrise where three oceans meet – absolutely unforgettable. The boat ride to Vivekananda Rock was arranged perfectly. Would have loved a longer stay, but overall it was wonderful!',
-        rating: 5,
-        date: 'September 2024',
-        package: 'Kanyakumari Sunrise Tour',
-    },
-    {
-        id: 7,
-        name: 'Rajesh Iyer',
-        location: 'Bangalore',
-        avatar: 'https://randomuser.me/api/portraits/men/32.jpg',
-        destination: 'Rameshwaram',
-        review: 'First time doing the 22 Theerthams bath and it was overwhelming in the best possible way. Our guide Murugan anna explained each theertham\'s story so beautifully. The Dhanushkodi drive at sunset was a bonus we didn\'t expect. Highly recommend this company!',
-        rating: 5,
-        date: 'March 2025',
-        package: 'Rameshwaram Spiritual Tour',
-    },
-    {
-        id: 8,
-        name: 'Kavitha Sundaram',
-        location: 'Coimbatore',
-        avatar: 'https://randomuser.me/api/portraits/women/31.jpg',
-        destination: 'Madurai',
-        review: 'We visited Madurai for my mother\'s 60th birthday and it was everything she wished for. The morning aarti at Meenakshi temple had her in tears of joy. Small hiccup with the hotel room at check-in but the team resolved it within 20 minutes. Very responsive support!',
-        rating: 4,
-        date: 'January 2025',
-        package: 'Madurai Temple Yatra',
-    },
-    {
-        id: 9,
-        name: 'Dinesh Gupta',
-        location: 'Delhi',
-        avatar: 'https://randomuser.me/api/portraits/men/43.jpg',
-        destination: 'Tirupati',
-        review: 'As a North Indian first-timer to Tirupati, I was nervous about the process. Ramayan Tours made it so simple. The prasadam laddu, the climb, the moment of darshan – I\'ll carry it forever. The guide spoke Hindi which was a huge help for my elderly parents.',
-        rating: 5,
-        date: 'December 2024',
-        package: 'Tirupati Balaji Darshan',
-    },
-    {
-        id: 10,
-        name: 'Lakshmi Balakrishnan',
-        location: 'Trichy',
-        avatar: 'https://randomuser.me/api/portraits/women/57.jpg',
-        destination: 'Kumbakonam',
-        review: 'The Tamil Nadu Temple Trail package was outstanding value. We covered Trichy, Thanjavur, Kumbakonam and Chidambaram in 4 days without feeling rushed. The Big Temple at Thanjavur left us speechless. Driver was punctual and friendly throughout.',
-        rating: 5,
-        date: 'November 2024',
-        package: 'Tamil Nadu Temple Trail',
-    },
-    {
-        id: 11,
-        name: 'Venkatesh Rao',
-        location: 'Pune',
-        avatar: 'https://randomuser.me/api/portraits/men/67.jpg',
-        destination: 'Kerala Backwaters',
-        review: 'Spent one night on the houseboat in Alleppey. The backwater scenery, the freshly cooked Kerala food, the silence broken only by birds – honestly therapeutic. My wife says it\'s the best trip we have ever taken in 15 years of marriage. Already planning our next trip with Ramayan Tours.',
-        rating: 5,
-        date: 'October 2024',
-        package: 'Kerala Backwaters & Hill Stations',
-    },
-    {
-        id: 12,
-        name: 'Sumathi Raghunathan',
-        location: 'Madurai',
-        avatar: 'https://randomuser.me/api/portraits/women/83.jpg',
-        destination: 'Rameshwaram',
-        review: 'Even though I\'m from Madurai, I had never done a proper Rameshwaram yatra. Booked through Ramayan Tours and now I regret not doing it sooner. The 22 theertham ritual takes about 2 hours – it\'s tiring but deeply purifying. The guide knew when to give space for prayer. Excellent service.',
-        rating: 5,
-        date: 'February 2025',
-        package: 'Rameshwaram Spiritual Tour',
-    },
-    {
-        id: 13,
-        name: 'Arun Kumar S',
-        location: 'Chennai',
-        avatar: 'https://randomuser.me/api/portraits/men/21.jpg',
-        destination: 'Kanyakumari',
-        review: 'Went with my college friends – 6 of us. The team arranged a great vehicle and a guide who was fun and informative. The sunset at the Vivekananda Rock was mind-blowing. Bit of confusion about the ferry timings initially, but the team cleared it up fast. Overall a fantastic trip!',
-        rating: 4,
-        date: 'August 2024',
-        package: 'Kanyakumari Sunrise Tour',
-    },
-    {
-        id: 14,
-        name: 'Padmavathi Jayaraman',
-        location: 'Erode',
-        avatar: 'https://randomuser.me/api/portraits/women/76.jpg',
-        destination: 'Tiruvannamalai',
-        review: 'We visited during Karthigai Deepam and the annamalai hill was lit up with thousands of lamps. The scene was beyond words. Ramayan Tours had made accommodation arrangements that kept us close to the temple. Very thoughtful planning. My whole family is grateful.',
-        rating: 5,
-        date: 'November 2024',
-        package: 'South India Sacred Circuit',
-    },
-    {
-        id: 15,
-        name: 'Sanjay Bhat',
-        location: 'Mysore',
-        avatar: 'https://randomuser.me/api/portraits/men/88.jpg',
-        destination: 'Chidambaram',
-        review: 'The Nataraja temple at Chidambaram is unlike any other temple in India – the cosmic dance of Shiva! Our guide explained the Chidambara Rahasyam (secret) and the philosophy behind Akasha lingam in detail. I came with zero knowledge and left spiritually enriched. 10/10 experience!',
-        rating: 5,
-        date: 'September 2024',
-        package: 'Tamil Nadu Temple Trail',
-    },
-    {
-        id: 16,
-        name: 'Nirmala Devi',
-        location: 'Salem',
-        avatar: 'https://randomuser.me/api/portraits/women/90.jpg',
-        destination: 'Velankanni',
-        review: 'We are a Hindu family but visited Velankanni Basilica on our Tamil Nadu circuit and were moved by the peace and devotion there. Ramayan Tours treated all pilgrimage sites with equal reverence which I truly appreciated. The whole 5-day trip was seamlessly handled.',
-        rating: 5,
-        date: 'July 2024',
-        package: 'South India Sacred Circuit',
-    },
-];
+export type Review = {
+    id: number;
+    name: string;
+    location: string;
+    destination: string;
+    review: string;
+    rating: number;
+    date: string;
+    package: string;
+};
+
+// Add only reviews that real customers have given.
+export const reviews: Review[] = [];
 
 export const blogPosts = [
     {
@@ -1116,7 +962,6 @@ export const blogPosts = [
 ];
 
 export const stats = [
-    { label: 'Happy Pilgrims', value: 50000, suffix: '+' },
     { label: 'Temples Covered', value: 200, suffix: '+' },
     { label: 'Tour Packages', value: 85, suffix: '+' },
     { label: 'Years of Experience', value: 12, suffix: '+' },

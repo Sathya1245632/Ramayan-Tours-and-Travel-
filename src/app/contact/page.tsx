@@ -24,7 +24,7 @@ export default function ContactPage() {
             window.open(`https://wa.me/916385855695?text=${message}`, '_blank');
 
             await sendContactMessage(formData);
-            toast.success('🙏 Inquiry sent to WhatsApp & support team!');
+            toast.success('Press send in WhatsApp to complete your enquiry.');
             setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
         } catch {
             toast.error('An unexpected error occurred.');
