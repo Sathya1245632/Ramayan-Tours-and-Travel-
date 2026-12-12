@@ -4,7 +4,7 @@ import OriginalHomePage from '@/components/OriginalHomePage';
 export const metadata: Metadata = {
     title: 'Ramayan Tours & Travels | Best Travels in Rameshwaram | Tour Packages & Cabs',
     description:
-        '#1 rated travel agency in Rameshwaram. Book authentic temple tour packages, Dhanushkodi sightseeing cabs, Ramayana trail yatras, and South India pilgrimage trips with 24/7 support.',
+        'Travel agency in Rameshwaram. Book authentic temple tour packages, Dhanushkodi sightseeing cabs, Ramayana trail yatras, and South India pilgrimage trips with 24/7 support.',
     keywords: [
         'best travels in rameshwaram',
         'rameshwaram tour packages',

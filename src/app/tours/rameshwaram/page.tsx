@@ -19,7 +19,7 @@ import WhatsAppFAB from '@/components/WhatsAppFAB';
 
 export const metadata: Metadata = {
     title: 'Best Travels in Rameshwaram | Tour Packages & Taxi Services',
-    description: 'Book the #1 tour packages in Rameshwaram. Local sightseeing, Dhanushkodi trips, and temple tours starting from ₹1,500. Professional drivers & premium cars.',
+    description: 'Book tour packages in Rameshwaram. Local sightseeing, Dhanushkodi trips, and temple tours starting from ₹1,500. Professional drivers & premium cars.',
     keywords: [
         'best travels in rameshwaram',
         'rameshwaram temple tour',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     },
     openGraph: {
         title: 'Best Travels in Rameshwaram | Tour Packages & Taxi Services',
-        description: 'Book the #1 tour packages in Rameshwaram. Local sightseeing, Dhanushkodi trips, and temple tours starting from ₹1,500.',
+        description: 'Book tour packages in Rameshwaram. Local sightseeing, Dhanushkodi trips, and temple tours starting from ₹1,500.',
         url: 'https://ramayantoursandtravels.com/tours/rameshwaram',
         type: 'website',
     },
@@ -264,7 +264,7 @@ export default function RameshwaramTours() {
                             </h2>
                             <div className="space-y-6 text-gray-400">
                                 <p className="text-lg leading-relaxed">
-                                    Frozen in time since the massive cyclone of 1964, Dhanushkodi offers a hauntingly beautiful landscape. Located just 20km from the main temple, it is the only land border between India and Sri Lanka (just 18 miles away).
+                                    Frozen in time since the massive cyclone of 1964, Dhanushkodi offers a hauntingly beautiful landscape. Located just 20km from the main temple, it is the closest Indian point to Sri Lanka, about 18 miles away.
                                 </p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
                                     <div className="flex gap-4">
@@ -450,7 +450,7 @@ export default function RameshwaramTours() {
                 <div className="bg-gradient-to-br from-orange-600 to-yellow-600 rounded-[3rem] p-12 md:p-20 shadow-2xl shadow-orange-500/20">
                     <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white text-pretty">Plan Your Sacred Journey Today</h2>
                     <p className="text-orange-100 text-lg mb-10 max-w-2xl mx-auto font-medium">
-                        Don't settle for less. Choose the most trusted travel agency in Rameshwaram for a peaceful and organized pilgrimage.
+                        Don't settle for less. Choose a local Rameshwaram travel agency for a peaceful and organized pilgrimage.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link 

@@ -49,7 +49,7 @@ export default function TermsPage() {
                             4. Cancellations and Refunds
                         </h2>
                         <p>
-                            Cancellations made more than **48 hours** before the scheduled tour are eligible for a full refund. Cancellations between 24 and 48 hours are subject to a 50% cancellation fee. No refunds will be provided for late arrivals or no-shows.
+                            If you cancel before the scheduled tour, including less than 24 hours before, we refund the full amount. No refunds will be provided for late arrivals or no-shows.
                         </p>
                     </section>
 

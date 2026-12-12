@@ -14,6 +14,7 @@ import {
     ArrowLeft,
     Navigation2
 } from 'lucide-react';
+import QuickEnquiry from '@/components/QuickEnquiry';
 
 export default function PackageDetailClient({ pkg }: { pkg: any }) {
     if (!pkg) {
@@ -192,6 +193,8 @@ export default function PackageDetailClient({ pkg }: { pkg: any }) {
                                 </p>
                             </div>
                         )}
+
+                        <QuickEnquiry trip={pkg.name} source="package" />
 
                         {/* Call to Action Card */}
                         <div className="bg-gradient-to-br from-orange-500 to-yellow-500 rounded-3xl p-8 shadow-2xl shadow-orange-500/10 hover:scale-[1.02] transition-transform duration-500">

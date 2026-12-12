@@ -34,7 +34,7 @@ export default function Footer() {
                             </div>
                         </Link>
                         <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                            India's most trusted AI-powered pilgrimage travel platform. We craft sacred journeys that connect you to the divine.
+                            AI-powered pilgrimage travel planning from Rameshwaram. We craft sacred journeys that connect you to the divine.
                         </p>
                         <div className="flex gap-3">
                             {[
@@ -167,7 +167,7 @@ export default function Footer() {
                         <Link href="/terms" className="text-gray-400 hover:text-orange-400 text-sm transition-colors">
                             Terms of Service
                         </Link>
-                        <Link href="/contact" className="text-gray-500 hover:text-orange-400 text-sm transition-colors">
+                        <Link href="/terms" className="text-gray-500 hover:text-orange-400 text-sm transition-colors">
                             Refund Policy
                         </Link>
                     </div>
