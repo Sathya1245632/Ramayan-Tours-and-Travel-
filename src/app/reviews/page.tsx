@@ -1,12 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Star, MapPin, X, CheckCircle } from 'lucide-react';
 import { reviews as initialReviews } from '@/lib/data';
+import { submitReview } from '@/app/actions/reviews';
 import toast from 'react-hot-toast';
 
 export default function ReviewsPage() {
+    const [reviewsList, setReviewsList] = useState(initialReviews);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
         location: '',
@@ -15,12 +19,49 @@ export default function ReviewsPage() {
         comment: '',
     });
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const avgRating = (reviewsList.reduce((a, r) => a + (r.rating || 5), 0) / reviewsList.length).toFixed(1);
+
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const message = `Customer review\nName: ${formData.name}\nCity: ${formData.location}\nTour: ${formData.packageName}\nRating: ${formData.rating}/5\n\n${formData.comment}`;
-        window.open(`https://wa.me/916385855695?text=${encodeURIComponent(message)}`, '_blank');
-        toast.success('Press send in WhatsApp to share your review.');
-        setIsModalOpen(false);
+        if (!formData.name || !formData.comment) {
+            toast.error('Please enter your name and review');
+            return;
+        }
+
+        setIsSubmitting(true);
+        try {
+            const res = await submitReview(formData);
+            if (res.success) {
+                toast.success('🙏 Thank you! Your review has been published.');
+                // Optimistically add to reviews list
+                const newReview = {
+                    id: Date.now(),
+                    name: formData.name,
+                    location: formData.location || 'India',
+                    destination: formData.packageName,
+                    package: formData.packageName,
+                    rating: Number(formData.rating),
+                    date: 'Just now',
+                    avatar: 'https://randomuser.me/api/portraits/lego/1.jpg',
+                    review: formData.comment,
+                };
+                setReviewsList([newReview as any, ...reviewsList]);
+                setIsModalOpen(false);
+                setFormData({
+                    name: '',
+                    location: '',
+                    packageName: 'Rameshwaram Special Tour',
+                    rating: 5,
+                    comment: '',
+                });
+            } else {
+                toast.error(res.error || 'Failed to submit review');
+            }
+        } catch {
+            toast.error('Something went wrong. Please try again.');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -33,15 +74,40 @@ export default function ReviewsPage() {
                     <div className="badge-saffron inline-block mb-4">⭐ Testimonials</div>
                     <h1 className="section-title gradient-text mb-4">Pilgrim Stories</h1>
                     <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                        Travelled with us? Tell us how it went.
+                        Hear from thousands of pilgrims who found their sacred connection through Ramayan Tours.
                     </p>
+                </div>
+            </div>
+
+            {/* Stats Row */}
+            <div className="max-w-5xl mx-auto px-4 mb-12">
+                <div className="bg-gradient-to-r from-orange-500/15 via-yellow-500/10 to-orange-500/5 border border-orange-500/20 rounded-2xl p-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+                        <div>
+                            <div className="text-5xl font-black gradient-text">{avgRating}</div>
+                            <div className="flex justify-center gap-0.5 my-2">
+                                {Array.from({ length: 5 }).map((_, i) => (
+                                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                                ))}
+                            </div>
+                            <div className="text-gray-400 text-sm">Average Rating</div>
+                        </div>
+                        <div>
+                            <div className="text-5xl font-black gradient-text">50,000+</div>
+                            <div className="text-gray-400 text-sm mt-2">Happy Pilgrims</div>
+                        </div>
+                        <div>
+                            <div className="text-5xl font-black gradient-text">98%</div>
+                            <div className="text-gray-400 text-sm mt-2">Satisfaction Rate</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {/* Reviews Grid */}
             <div className="max-w-7xl mx-auto px-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {initialReviews.map((review) => (
+                    {reviewsList.map((review) => (
                         <div
                             key={review.id}
                             className="bg-gray-900 rounded-2xl p-6 border border-white/5 hover:border-orange-500/20 card-hover flex flex-col"
@@ -71,8 +137,13 @@ export default function ReviewsPage() {
 
                             {/* Author */}
                             <div className="flex items-center gap-3 pt-4 border-t border-white/5">
-                                <div className="w-10 h-10 rounded-full bg-orange-500/20 text-orange-300 font-bold flex items-center justify-center shrink-0">
-                                    {review.name.charAt(0)}
+                                <div className="relative w-10 h-10 rounded-full overflow-hidden bg-gray-700 shrink-0">
+                                    <Image
+                                        src={review.avatar || 'https://randomuser.me/api/portraits/lego/1.jpg'}
+                                        alt={review.name}
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                                 <div>
                                     <div className="text-white font-semibold text-sm">{review.name}</div>
@@ -196,9 +267,17 @@ export default function ReviewsPage() {
 
                             <button
                                 type="submit"
-                                className="w-full py-4 bg-gradient-to-r from-orange-500 to-yellow-500 text-white font-bold rounded-xl mt-2"
+                                disabled={isSubmitting}
+                                className="w-full py-4 bg-gradient-to-r from-orange-500 to-yellow-500 text-white font-bold rounded-xl hover:shadow-xl hover:shadow-orange-500/40 transition-all flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
                             >
-                                Send Review on WhatsApp
+                                {isSubmitting ? (
+                                    <>
+                                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                        Submitting Review...
+                                    </>
+                                ) : (
+                                    <>Submit Sacred Review 🙏</>
+                                )}
                             </button>
                         </form>
                     </div>

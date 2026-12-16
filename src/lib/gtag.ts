@@ -30,11 +30,3 @@ export function trackPurchaseConversion(transactionId: string, value?: number) {
 
     window.gtag('event', 'conversion', params);
 }
-
-/** Records an enquiry in Google Analytics. An enquiry is a lead, not a purchase. */
-export function trackLead(source: string) {
-    if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
-        return;
-    }
-    window.gtag('event', 'generate_lead', { lead_source: source });
-}

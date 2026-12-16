@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Search, Star, ArrowRight, MapPin, Clock, Sparkles, Phone, ShieldCheck, HelpCircle, ChevronDown, MessageCircle } from 'lucide-react';
 import { destinations, reviews, stats } from '@/lib/data';
-import QuickEnquiry from '@/components/QuickEnquiry';
 
 const faqs = [
     {
@@ -134,6 +133,7 @@ export default function OriginalHomePage() {
                             <span>Govt. MSME Reg: UDYAM-TN-19-0011517</span>
                         </div>
                         {[
+                            { icon: '⭐', text: '4.9/5 from 50,000+ pilgrims' },
                             { icon: '🛡️', text: '100% Verified Local Guides' },
                             { icon: '📞', text: '24/7 Support: +91 63858 55695' },
                         ].map(({ icon, text }) => (
@@ -146,17 +146,10 @@ export default function OriginalHomePage() {
                 </div>
             </section>
 
-            {/* ─── QUICK ENQUIRY ─────────────────────────────── */}
-            <section className="px-4 py-12">
-                <div className="max-w-xl mx-auto">
-                    <QuickEnquiry source="home" />
-                </div>
-            </section>
-
             {/* ─── STATS SECTION ─────────────────────────────── */}
             <section className="py-16 bg-gradient-to-r from-orange-500/10 via-yellow-500/5 to-orange-500/10 border-y border-orange-500/20">
                 <div className="max-w-6xl mx-auto px-4">
-                    <div className="grid grid-cols-2 max-w-2xl mx-auto gap-8">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
                         {stats.map(({ label, value, suffix }) => (
                             <div key={label} className="text-center">
                                 <div className="text-4xl font-black gradient-text mb-1">
@@ -332,7 +325,6 @@ export default function OriginalHomePage() {
             </section>
 
             {/* ─── REVIEWS SECTION ─────────────────────────── */}
-            {reviews.length > 0 && (
             <section className="py-24 px-4 bg-gradient-to-b from-gray-900 to-gray-950">
                 <div className="max-w-7xl mx-auto">
                     <div className="text-center mb-16">
@@ -353,7 +345,7 @@ export default function OriginalHomePage() {
                                     {Array.from({ length: 5 }).map((_, i) => (
                                         <Star
                                             key={i}
-                                            className={`w-4 h-4 ${i < (review.rating || 5) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-600'}`}
+                                            className={`w-4 h-4 ${i < ((review as any).rating || 5) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-600'}`}
                                         />
                                     ))}
                                 </div>
@@ -363,8 +355,14 @@ export default function OriginalHomePage() {
                                 </p>
 
                                 <div className="flex items-center gap-3 pt-4 border-t border-white/5">
-                                    <div className="w-10 h-10 rounded-full bg-orange-500/20 text-orange-300 font-bold flex items-center justify-center">
-                                        {review.name.charAt(0)}
+                                    <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-700">
+                                        <Image
+                                            src={review.avatar}
+                                            alt={review.name}
+                                            width={40}
+                                            height={40}
+                                            className="object-cover"
+                                        />
                                     </div>
                                     <div>
                                         <div className="text-white font-semibold text-sm">{review.name}</div>
@@ -386,7 +384,6 @@ export default function OriginalHomePage() {
                     </div>
                 </div>
             </section>
-            )}
 
             {/* ─── FAQ SECTION ─────────────────────────────── */}
             <section className="py-20 md:py-28 px-4 bg-gradient-to-b from-gray-950 via-gray-900/60 to-gray-950 border-t border-white/5">

@@ -129,7 +129,7 @@ export default function DestinationDetailClient({ dest, relatedPackages = [] }: 
                                     <Sparkles className="w-4 h-4" /> Book Cab / Tour Package
                                 </Link>
                                 <a
-                                    href={`https://wa.me/916385855695?text=${encodeURIComponent(`Hi Ramayan Tours, I want to plan a trip to ${dest.name}`)}`}
+                                    href="https://wa.me/916385855695?text=Hi%20Ramayan%20Tours,%20I%20want%20to%20plan%20a%20trip%20to%20Velankanni"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-green-500/10 border border-green-500/30 text-green-400 font-semibold rounded-xl hover:bg-green-500/20 transition-all text-sm"
